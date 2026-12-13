@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Scheduling Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>CPU Scheduling Simulator</h1>
+  <p>FCFS, Non-Preemptive SJF, Preemptive Priority (higher number wins) and Round Robin. Edit any value and every result updates.</p>
+</header>
+<main>
+  <section class="card" aria-labelledby="in-h">
+    <div class="card-head">
+      <h2 id="in-h">Input</h2>
+      <div class="controls">
+        <label class="q">Time quantum (ms) <input id="quantum" type="number" min="1" step="1" value="4"></label>
+        <button id="add" type="button">+ Add process</button>
+        <button id="reset" type="button" class="ghost">Reset to default</button>
+      </div>
+    </div>
+    <div id="errors" class="errors" role="alert" hidden></div>
+    <div class="scroll">
+      <table id="inputs">
+        <thead><tr><th>Process</th><th>Arrival (ms)</th><th>Burst (ms)</th><th>Priority</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="cmp-h">
+    <div class="card-head"><h2 id="cmp-h">Comparison</h2></div>
+    <div class="scroll"><table id="summary"></table></div>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section aria-labelledby="tl-h">
+    <div class="card-head plain">
+      <h2 id="tl-h">Timelines and results</h2>
+      <div id="tabs" class="tabs" role="tablist"></div>
+    </div>
+    <div id="algos"></div>
+  </section>
+</main>
+<div id="tip" class="tip" hidden></div>
+<script src="scheduler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
