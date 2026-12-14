@@ -34,7 +34,7 @@ tr.hl td{background:#eef3ff}
 .chart svg{width:100%;min-width:560px;height:auto;max-width:720px;display:block;margin:0 auto}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{background:#fff;color:var(--ink);border-color:var(--line)}
-.tabs button[aria-selected=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 #algos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .algo h3{margin:0;font-size:16px}
 .algo .sub{color:var(--mute);font-size:13px}
@@ -51,6 +51,7 @@ tr.hl td{background:#eef3ff}
 .seg.dim{opacity:.35}
 .tip{position:fixed;z-index:10;background:var(--ink);color:#fff;padding:4px 8px;border-radius:5px;font-size:12px;pointer-events:none;white-space:nowrap}
 table{font-variant-numeric:tabular-nums}
+.stale{opacity:.5}
 #inputs th,#inputs td{padding-top:3px;padding-bottom:3px}
 #inputs td:last-child{width:1%}
 .del{min-width:32px;min-height:32px}

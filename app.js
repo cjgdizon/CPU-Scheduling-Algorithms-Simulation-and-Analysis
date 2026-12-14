@@ -1,7 +1,8 @@
 (function () {
   "use strict";
   const S = window.Scheduler;
-  const PALETTE = ["#2557d6", "#d92d20", "#039855", "#dc6803", "#7a3ed6", "#0e9384", "#c11574", "#5d6b82", "#8a6a00", "#1570ef"];
+  // Every colour keeps white text readable (4.5:1) and P10 no longer looks like P1.
+  const PALETTE = ["#2557d6", "#c4271b", "#027a48", "#b54708", "#6d2fc9", "#0f766e", "#b0106a", "#475467", "#7a5c00", "#101828"];
   const color = (id) => PALETTE[(id - 1) % PALETTE.length];
   const PX_PER_MS = 22;
   const $ = (id) => document.getElementById(id);
@@ -38,7 +39,8 @@
   function renderErrors(v) {
     const box = $("errors");
     box.hidden = v.valid;
-    box.innerHTML = v.valid ? "" : "<ul>" + v.errors.map((e) => `<li>${esc(e)}</li>`).join("") + "</ul>";
+    box.innerHTML = v.valid ? "" : "<ul>" + v.errors.map((e) => `<li>${esc(e)}</li>`).join("") + "</ul>Results below still show your last valid input.";
+    document.querySelectorAll(".results").forEach((el) => el.classList.toggle("stale", !v.valid));
     document.querySelectorAll("#inputs input").forEach((i) => {
       const p = processes.find((x) => x.id === Number(i.dataset.id));
       const val = p[i.dataset.f];
@@ -112,7 +114,7 @@
 
   function renderTabs(results) {
     const items = [["all", "All"], ...results.map((r) => [r.key, r.name])];
-    $("tabs").innerHTML = items.map(([k, n]) => `<button type="button" role="tab" data-view="${k}" aria-selected="${k === view}">${esc(n)}</button>`).join("");
+    $("tabs").innerHTML = items.map(([k, n]) => `<button type="button" data-view="${k}" aria-pressed="${k === view}">${esc(n)}</button>`).join("");
   }
 
   function applyHighlight() {
@@ -151,13 +153,22 @@
     if (t.id === "add") {
       processes.push({ id: processes.reduce((m, p) => Math.max(m, p.id), 0) + 1, arrivalTime: 0, burstTime: 1, priority: 1 });
       renderInputs(); update();
+      $("inputs").querySelector("tbody tr:last-child input").focus();
     } else if (t.id === "reset") {
       processes = clone(S.DEFAULT_PROCESSES); quantum = S.DEFAULT_QUANTUM; view = "all";
       $("quantum").value = quantum; renderInputs(); update();
     } else if (t.dataset.del) {
-      processes = processes.filter((p) => p.id !== Number(t.dataset.del));
+      const i = processes.findIndex((p) => p.id === Number(t.dataset.del));
+      processes.splice(i, 1);
       renderInputs(); update();
-    } else if (t.dataset.view) { view = t.dataset.view; update(); }
+      // the clicked button is gone, so hand focus to its neighbour
+      const next = document.querySelectorAll(".del");
+      (next[Math.min(i, next.length - 1)] || $("add")).focus();
+    } else if (t.dataset.view) {
+      view = t.dataset.view; update();
+      // update() rebuilds these buttons, which would otherwise drop keyboard focus
+      document.querySelector(`[data-view="${view}"]`).focus();
+    }
   });
 
   const tip = $("tip");
